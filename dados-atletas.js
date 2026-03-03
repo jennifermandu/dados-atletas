@@ -33,19 +33,17 @@ class Atleta {
 
     calculaMediaValida() {
         let soma = 0
-        let quantidade = 0
 
-        for (let i = 0; i < this.notas.length; i++) {
-            this.notas.sort(function (a, b) {
-                return a - b
-            })
-            let notasValidas = this.notas.slice(1, 4)
-            for (let j = 0; j < notasValidas.length; j++) {
-                soma = soma + notasValidas[j]
-                quantidade = quantidade + 1
-            }
-        } 
-        return soma / quantidade
+        this.notas.sort(function (a, b) {
+            return a - b
+        })
+
+        let notasValidas = this.notas.slice(1, 4)
+
+        for (let i = 0; i < notasValidas.length; i++) {
+            soma = soma + notasValidas[i]
+        }
+        return soma / notasValidas.length
     }
 
     obtemNomeAtleta() {
